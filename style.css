@@ -1,0 +1,291 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0f14, #1b1b24);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 24px;
+  color: white;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1.6fr 0.8fr 1.3fr;
+  gap: 14px;
+  width: 100%;
+  max-width: 1400px;
+  align-items: stretch;
+}
+
+.foto,
+.texto,
+.item {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.foto {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #3a3a46;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.grande {
+  min-height: 520px;
+}
+
+.coluna {
+  display: grid;
+  gap: 14px;
+}
+
+.pequena {
+  min-height: 253px;
+}
+
+.texto {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.container {
+  width: 100%;
+}
+
+.coracao {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.subtitulo {
+  color: #d5d5df;
+  margin-bottom: 24px;
+  font-size: 1rem;
+}
+
+.painel {
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.label {
+  color: #f3b6c3;
+  font-weight: bold;
+}
+
+.valor {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+/* desktop: imagens normais */
+.foto1 {
+  background-image: url("img2/1.jpeg");
+}
+
+.foto2 {
+  background-image: url("img2/2.jpeg");
+}
+
+.foto3 {
+  background-image: url("img2/3.jpeg");
+}
+
+.foto4 {
+  background-image: url("img2/4.jpeg");
+}
+
+.foto5 {
+  background-image: url("img2/5.jpeg");
+}
+
+.foto6 {
+  background-image: url("img2/6.jpeg");
+}
+
+/* esconde versões mobile no desktop */
+.cell,
+.cell-coluna-esq,
+.cell-coluna-dir {
+  display: none;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .galeria {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* esconde layout desktop no celular */
+  .galeria > .foto.grande:not(.cell),
+  .desktop-coluna-esq,
+  .desktop-coluna-dir {
+    display: none;
+  }
+
+  /* mostra layout mobile */
+  .cell,
+  .cell-coluna-esq,
+  .cell-coluna-dir {
+    display: grid;
+  }
+
+  .cell-coluna-esq,
+  .cell-coluna-dir {
+    gap: 8px;
+  }
+
+  .texto {
+    grid-column: 1 / -1;
+    padding: 16px;
+    text-align: left;
+    border-radius: 16px;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .subtitulo {
+    font-size: 0.85rem;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .painel {
+    gap: 8px;
+  }
+
+  .item {
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    border-radius: 12px;
+  }
+
+  .valor {
+    max-width: 55%;
+    text-align: right;
+    word-break: break-word;
+    font-size: 0.9rem;
+  }
+
+  .cell.grande {
+    min-height: 240px;
+    border-radius: 16px;
+  }
+
+  .cell.pequena {
+    min-height: 140px;
+    border-radius: 16px;
+  }
+
+  /* imagens exclusivas do celular */
+  .cell.foto1 {
+    background-image: url("img/cell1.jpeg");
+    background-position: center;
+  }
+
+  .cell.foto2 {
+    background-image: url("img/cell2.jpeg");
+    background-position: center;
+  }
+
+  .cell.foto3 {
+    background-image: url("img/cell3.jpeg");
+    background-position: center;
+  }
+
+  .cell.foto4 {
+    background-image: url("img/cell4.jpeg");
+    background-position: center;
+  }
+
+  .cell.foto5 {
+    background-image: url("img/cell5.jpeg");
+    background-position: center;
+  }
+
+  .cell.foto6 {
+    background-image: url("img/cell6.jpeg");
+    background-position: center;
+  }
+}
+
+#beijinhos-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.beijinho {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.6;
+  animation: subir linear forwards;
+}
+
+@keyframes subir {
+  0% {
+    transform: translateY(100vh) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
